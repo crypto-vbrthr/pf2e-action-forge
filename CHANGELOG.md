@@ -1,3 +1,19 @@
+## 0.1.0 – First Stable Release
+
+- Promoted the player-tested rc.3.4 build to stable.
+- Includes 65 actions and activities, optional Critical Forge integration, and bilingual chat interpretations for Long Jump, High Jump, Climb, and Swim.
+- Updated the manifest and download URL for the stable package.
+
+## 0.1.0-rc.3.4 – Jump Landing Squares
+
+- State the skipped squares and landing square explicitly for Long Jump and High Jump on the standard grid.
+
+## 0.1.0-rc.3.3 – Movement Results in Chat
+
+- Integrated bilingual Long Jump, High Jump, Climb, and Swim interpretations into the rc.3.2 roll and chat pipeline.
+- Added run-up confirmation, GM-adjusted DCs, automatic failure, and Quick Jump, Powerful Leap, and Cloud Jump handling.
+- Added regression coverage for distances, rerolls, chat privacy, and the GM handoff.
+
 ## 0.1.0-rc.3.2 – PF2e Roll Dialog Window Stack Hotfix
 
 ### Fixed

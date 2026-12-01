@@ -135,7 +135,7 @@ export class PF2eActionAdapter {
     });
   }
 
-  async execute({ definition, actor, target = null, difficultyClass, statistic = null, event = null }) {
+  async execute({ definition, actor, target = null, difficultyClass, statistic = null, event = null, jumpWithoutStride = false }) {
     if (!definition?.execution?.enabled) {
       return { ok: false, reason: "not-enabled", results: [] };
     }
@@ -148,8 +148,8 @@ export class PF2eActionAdapter {
     if (mode === "exploration-activity") {
       return { ok: true, action: null, activity: true, explorationActivity: true, results: [] };
     }
-    if (mode === "statistic") {
-      return this.#executeStatistic({ definition, actor, target, difficultyClass, statistic, event });
+    if (mode === "statistic" || (jumpWithoutStride && ["high-jump", "long-jump"].includes(definition.id))) {
+      return this.#executeStatistic({ definition, actor, target, difficultyClass, statistic, event, jumpWithoutStride });
     }
 
     const action = this.getSystemAction(definition);
@@ -184,7 +184,7 @@ export class PF2eActionAdapter {
     }
   }
 
-  async #executeStatistic({ definition, actor, target, difficultyClass, statistic = null, event = null }) {
+  async #executeStatistic({ definition, actor, target, difficultyClass, statistic = null, event = null, jumpWithoutStride = false }) {
     const statisticSlug = statistic || definition.execution?.statistic;
     const pf2eStatistic = statisticSlug && typeof actor.getStatistic === "function"
       ? actor.getStatistic(statisticSlug)
@@ -212,6 +212,11 @@ export class PF2eActionAdapter {
         }
       };
 
+      if (jumpWithoutStride) {
+        options.extraRollOptions = ["action:leap", `action:${definition.id}`];
+        options.traits = [...traits, "move"];
+      }
+
       const rollMode = definition?.visibility?.roll ?? "public";
       const dcVisible = !definition?.dc?.hidden && !["blind", "gm"].includes(rollMode);
       if (Number.isFinite(Number(difficultyClass))) {
@@ -223,7 +228,7 @@ export class PF2eActionAdapter {
         options.dc = difficultyClass;
       }
       if (targetActor) options.target = targetActor;
-      if (traits.length > 0) options.traits = traits;
+      if (traits.length > 0 && !jumpWithoutStride) options.traits = traits;
 
       const roll = await pf2eStatistic.roll(options);
       if (!roll) return { ok: true, action: null, results: [] };

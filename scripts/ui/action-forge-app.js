@@ -1,3 +1,4 @@
+import { attachMovementResult, confirmJump, movementContext } from "../core/movement-result.js";
 import { actionRegistry } from "../core/action-registry.js";
 import { applicationChat } from "../core/application-chat.js";
 import { applicationEngine } from "../core/application-engine.js";
@@ -379,7 +380,7 @@ export class ActionForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     return {
       ...context,
-      moduleVersion: game.modules.get("pf2e-action-forge")?.version ?? "0.1.0-rc.3.2",
+      moduleVersion: game.modules.get("pf2e-action-forge")?.version ?? "0.1.0",
       actor: resolution.actor
         ? {
             uuid: resolution.actor.uuid,
@@ -1063,6 +1064,14 @@ export class ActionForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
     let actionCompleted = false;
 
     try {
+      const movement = movementContext(action, actor);
+      const jump = await confirmJump(movement, difficultyClass, action, actor, event);
+      if (!jump) return;
+      if (jump.automaticFailure) {
+        actionCompleted = true;
+        return;
+      }
+      difficultyClass = jump.dc;
       const execution = sharedRollActive
         ? await pf2eActionAdapter.executeShared({
             definition: action,
@@ -1076,6 +1085,7 @@ export class ActionForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
             target: dcResolution.target,
             difficultyClass,
             statistic: selectedStatistic,
+            jumpWithoutStride: movement?.approach === "quick",
             event
           });
 
@@ -1160,8 +1170,15 @@ export class ActionForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
         return;
       }
 
+      try {
+        await attachMovementResult(result.message, movement);
+      } catch (error) {
+        console.warn("PF2E Action Forge | Could not attach movement interpretation", error);
+      }
       const outcome = result.outcome ?? "unknown";
-      app.lastRoll = canReveal
+      const canRevealMovement = !movement || game.user.isGM ||
+        (!result.message?.blind && result.message?.isContentVisible !== false);
+      app.lastRoll = canReveal && canRevealMovement
         ? {
             actionId: action.id,
             actionName: game.i18n.localize(action.label),

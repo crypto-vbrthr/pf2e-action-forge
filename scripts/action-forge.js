@@ -1,3 +1,4 @@
+import { renderMovementResult } from "./core/movement-result.js";
 import { actionRegistry } from "./core/action-registry.js";
 import { applicationBroker } from "./core/application-broker.js";
 import { applicationChat } from "./core/application-chat.js";
@@ -43,7 +44,7 @@ Hooks.once("init", () => {
     });
   }
 
-  console.info(`PF2E Action Forge | Initialized ${module?.version ?? "0.1.0-rc.3.2"}`);
+  console.info(`PF2E Action Forge | Initialized ${module?.version ?? "0.1.0"}`);
 });
 
 Hooks.on("getSceneControlButtons", (controls) => {
@@ -83,3 +84,5 @@ Hooks.once("ready", () => {
 
 const decorateApplicationMessage = (message, html) => applicationChat.decorate(message, html);
 Hooks.on("renderChatMessageHTML", decorateApplicationMessage);
+
+Hooks.on("renderChatMessageHTML", renderMovementResult);

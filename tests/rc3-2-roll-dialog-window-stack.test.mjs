@@ -14,6 +14,6 @@ test("native PF2e rolls yield the Action Forge window stack before opening a sys
 });
 
 test("rc.3.2 release metadata is consistent", () => {
-  assert.equal(moduleJson.version, "0.1.0-rc.3.2");
-  assert.match(moduleJson.download, /v0\.1\.0-rc\.3\.2\/pf2e-action-forge\.zip$/);
+  assert.equal(moduleJson.version, "0.1.0");
+  assert.match(moduleJson.download, /0\.1\.0\/pf2e-action-forge\.zip$/);
 });

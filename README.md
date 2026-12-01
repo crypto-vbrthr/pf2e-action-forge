@@ -27,12 +27,31 @@ Suggestions and feature requests are equally welcome. Even small ideas can lead 
 **Open an issue here:** https://github.com/crypto-vbrthr/pf2e-action-forge/issues
 
 
+## Stable release 0.1.0
+
+This release promotes the player-tested rc.3.4 build. It requires Foundry VTT 14 and PF2e 8.4.0 or later.
+
+## New in rc.3.4
+
+- Long Jump and High Jump now spell out the number of whole squares cleared and the landing square counted from takeoff on the standard grid. High Jump height remains separate. Cloud Jump High Jump leaves lateral placement to the table.
+
+## New in rc.3.3
+
+- Long Jump and High Jump ask whether you made the required 10-foot Stride or are using Quick Jump. Insufficient run-up produces one automatic-failure message without rolling. The default DCs are 15 and 30. The GM can set a situational DC directly, and players can request one through the existing GM dialog.
+- The PF2e check determines the degree of success. On a standard 5-foot grid, a Long Jump result of 23 with land Speed 25 gives up to 20 feet (about 6.10 m), or four squares of movement. Up to three intervening squares can be empty because the final square is for landing. Meters are approximate physical conversions.
+- The interpreter accounts for Quick Jump, Powerful Leap, and Cloud Jump. For Cloud Jump, confirm how many extra actions you actually spend within a standard three-action turn. Cloud Jump High Jump displays the vertical reach calculated from the check. The table adjudicates the lateral position.
+- Climb and Swim add the distance or the immediate failure consequence for the ordinary Athletics check. A dedicated climb or swim Speed uses its own rules. Terrain, available actions, feat-specific alternatives outside the supported list, eligibility, and landing space are adjudicated at the table.
+- The interpretation renders inside the existing PF2e message, in the viewer’s English or German locale, using the kept roll after a reroll. It follows the visibility of that message. The Forge does not spend actions, move tokens, apply prone, or alter terrain.
+- Rules references: [Long Jump](https://2e.aonprd.com/Actions.aspx?ID=2378), [High Jump](https://2e.aonprd.com/Actions.aspx?ID=2377), [Quick Jump](https://2e.aonprd.com/Feats.aspx?ID=5196), [Powerful Leap](https://2e.aonprd.com/Feats.aspx?ID=5189), [Cloud Jump](https://2e.aonprd.com/Feats.aspx?ID=5133), [Climb](https://2e.aonprd.com/Actions.aspx?ID=2374), and [Swim](https://2e.aonprd.com/Actions.aspx?ID=2381).
+
+The rc.3.3 archive passed all 187 automated tests and the JavaScript syntax check.
+
 ## Release candidate rc.1
 
 - Completed the final cross-catalog integration review of rules metadata, target/DC models, PF2e execution, visibility, GM brokering, prerequisites, application effects, exploration state, localization, release metadata, and multiplayer safeguards.
 - **Steal** now supports the base-rule observer case with one immutable Thievery roll against the robbed creature and any selected observers.
 - GM-DC diagnostics remain available through `game.modules.get("pf2e-action-forge").api.debug`, but routine successful traces use console `debug` instead of `info`.
-- Release metadata and runtime fallback versions are synchronized to `0.1.0-rc.3.2`.
+- Release metadata and runtime fallback versions are synchronized to `0.1.0`.
 - Known automation boundaries are deliberate: Item-document mutation, contextual feat-specific exceptions, forced token movement, future Search/Investigate triggers, and similar campaign-state-heavy consequences remain PF2e/GM controlled.
 - Release-candidate gate: **174/174 automated tests pass**, plus the complete JavaScript syntax check.
 
